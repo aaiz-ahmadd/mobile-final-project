@@ -1,0 +1,29 @@
+// The short Quick help tips shown by the dialog in the page header.
+// Each page has its own key, so the header only needs to know that key.
+// Pages that are not built yet share one "coming soon" line.
+
+/// The Quick help tips of every page, keyed by the page name.
+const Map<String, List<String>> quickHelpTips = {
+  'dictionary': [
+    'Type a letter or a word in the search box to filter the signs.',
+    'Use the All, Alphabet, Words and Favorites chips to narrow the list.',
+    'The Hands menu keeps only one-handed or two-handed signs.',
+    'Tap a sign card to open its frames, notes and steps.',
+    'Tap the heart on a sign to keep it under Favorites.',
+  ],
+  'profile': [
+    'Your name and hearing status appear at the top of this page.',
+    'The ID badge text is what the SOS page will show to other people.',
+    'An emergency contact phone also needs a contact name.',
+    'Tap Save profile to keep your changes while the app is open.',
+  ],
+};
+
+/// Returns the tips of one page, or a single line for pages that are not ready.
+List<String> quickHelpTipsFor(String pageKey) {
+  List<String>? tips = quickHelpTips[pageKey];
+  if (tips != null) {
+    return tips;
+  }
+  return ['Help for this page is coming soon.'];
+}
