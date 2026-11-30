@@ -192,7 +192,7 @@ class _CompareScreenState extends State<CompareScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionLabel(text: 'How to tell them apart'),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           const Text(
             'Comparison notes coming soon.',
             style: TextStyle(color: AppColors.textMuted, fontSize: 14),

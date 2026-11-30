@@ -90,26 +90,32 @@ class AslHeader extends StatelessWidget {
 
   /// Builds one small white outlined pill button for the header.
   Widget _buildPillButton(String label, VoidCallback onPressed) {
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        foregroundColor: Colors.white,
-        side: const BorderSide(color: Colors.white70),
-        shape: const StadiumBorder(),
-        padding: const EdgeInsets.symmetric(horizontal: 14),
-        // The pill looks 40 high, but Material keeps a 48 high tap area
-        // around it, so it still passes the minimum touch target size.
-        minimumSize: const Size(0, 40),
-        textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+    return ConstrainedBox(
+      // A header button never grows wider than 110, so the back arrow and
+      // both buttons still fit on one row on a small phone, or when the
+      // phone is set to a very large text size.
+      constraints: const BoxConstraints(maxWidth: 110),
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.white,
+          side: const BorderSide(color: Colors.white70),
+          shape: const StadiumBorder(),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          // The pill looks 40 high, but Material keeps a 48 high tap area
+          // around it, so it still passes the minimum touch target size.
+          minimumSize: const Size(0, 40),
+          textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+        ),
+        child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
-      child: Text(label),
     );
   }
 
-  /// Builds the left side of the header: the back arrow and the app label.
-  Widget _buildAppLabel(BuildContext context) {
+  /// Builds the top row of the header: the back arrow and the app label on
+  /// the left, the two pill buttons on the right, all on one line.
+  Widget _buildTopRow(BuildContext context) {
     return Row(
-      mainAxisSize: MainAxisSize.min,
       children: [
         if (showBackButton)
           IconButton(
@@ -117,42 +123,26 @@ class AslHeader extends StatelessWidget {
             icon: const Icon(Icons.arrow_back, color: Colors.white),
             tooltip: 'Back',
           ),
-        const Text(
-          'ASL COMS',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            color: Colors.white70,
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 1.2,
+        // Expanded gives the label every pixel the buttons do not need,
+        // which pushes the buttons to the right edge of the row.
+        const Expanded(
+          child: Text(
+            'ASL COMS',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: Colors.white70,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.2,
+            ),
           ),
         ),
-      ],
-    );
-  }
-
-  /// Builds the right side of the header: the two pill buttons.
-  Widget _buildHeaderButtons(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
         _buildPillButton('Quick help', () => _openQuickHelp(context)),
         const SizedBox(width: 8),
         if (showProfileButton)
           _buildPillButton('Profile', () => _openProfile(context)),
       ],
-    );
-  }
-
-  /// Builds the top row of the header. It is a Wrap, so on a very narrow
-  /// phone the two buttons move to their own line instead of overflowing.
-  Widget _buildTopRow(BuildContext context) {
-    return Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      runSpacing: 8,
-      children: [_buildAppLabel(context), _buildHeaderButtons(context)],
     );
   }
 
