@@ -37,6 +37,11 @@ class PrimaryButton extends StatelessWidget {
     );
   }
 
+  /// Builds the text, which is shortened when the button is narrow.
+  Widget _buildLabelText() {
+    return Text(label, maxLines: 1, overflow: TextOverflow.ellipsis);
+  }
+
   @override
   Widget build(BuildContext context) {
     // Flutter has two different constructors, one with an icon and one without.
@@ -46,13 +51,13 @@ class PrimaryButton extends StatelessWidget {
         style: _buildStyle(),
         // The icon is only read here, after the null check above.
         icon: Icon(icon!, size: 18),
-        label: Text(label),
+        label: _buildLabelText(),
       );
     }
     return ElevatedButton(
       onPressed: onPressed,
       style: _buildStyle(),
-      child: Text(label),
+      child: _buildLabelText(),
     );
   }
 }

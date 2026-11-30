@@ -106,9 +106,10 @@ class AslHeader extends StatelessWidget {
     );
   }
 
-  /// Builds the top row: back arrow, app label and the two pill buttons.
-  Widget _buildTopRow(BuildContext context) {
+  /// Builds the left side of the header: the back arrow and the app label.
+  Widget _buildAppLabel(BuildContext context) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         if (showBackButton)
           IconButton(
@@ -116,26 +117,42 @@ class AslHeader extends StatelessWidget {
             icon: const Icon(Icons.arrow_back, color: Colors.white),
             tooltip: 'Back',
           ),
-        // Expanded gives the label all the space the two buttons do not use,
-        // so on a narrow phone the label shortens instead of overflowing.
-        const Expanded(
-          child: Text(
-            'ASL COMS',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Colors.white70,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1.2,
-            ),
+        const Text(
+          'ASL COMS',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: Colors.white70,
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.2,
           ),
         ),
+      ],
+    );
+  }
+
+  /// Builds the right side of the header: the two pill buttons.
+  Widget _buildHeaderButtons(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
         _buildPillButton('Quick help', () => _openQuickHelp(context)),
         const SizedBox(width: 8),
         if (showProfileButton)
           _buildPillButton('Profile', () => _openProfile(context)),
       ],
+    );
+  }
+
+  /// Builds the top row of the header. It is a Wrap, so on a very narrow
+  /// phone the two buttons move to their own line instead of overflowing.
+  Widget _buildTopRow(BuildContext context) {
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      runSpacing: 8,
+      children: [_buildAppLabel(context), _buildHeaderButtons(context)],
     );
   }
 

@@ -63,15 +63,19 @@ class SignPlaceholderImage extends StatelessWidget {
             color: AppColors.primary.withValues(alpha: 0.35),
           ),
           const SizedBox(height: 4),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppColors.primaryDark,
-              fontSize: _labelSize(),
-              fontWeight: FontWeight.bold,
+          // FittedBox shrinks a long label such as "Good morning" until it
+          // fits the box, instead of cutting it off with three dots.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.primaryDark,
+                fontSize: _labelSize(),
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
           // The caption is hidden in the small grid cards, where a third
