@@ -99,10 +99,22 @@ labelled on screen. Nothing pretends to be real.
 flutter test
 ```
 
-The test folder covers the sign filter, the quiz builder, the word suggester,
-the fingerspelling steps, and widget tests for every page: SOS, Learn,
-Translate, Alerts, Connect, the call screen and a smoke test that opens all six
-tabs and every pushed screen.
+144 tests, all passing. The test folder covers:
+
+| File | What it checks |
+|---|---|
+| `sign_filter_test.dart` | the dictionary filter, as pure logic |
+| `quiz_builder_test.dart` | five questions, four unique answers, the correct one always present, look-alike answers on Intermediate |
+| `word_suggester_test.dart` | prefix matching, situation words first, the limit of three, the empty case |
+| `sos_screen_test.dart` | the ID badge, the canvas, Flip, Full screen, Show in ASL, saving and deleting phrases, the emergency sheet |
+| `learn_screen_test.dart` | the lessons, a full quiz in both difficulties, the result page, the progress numbers and the letter stepper |
+| `live_translator_screen_test.dart` | spelling HELLO with the demo strip, Accept, Alternative, Space, Del, Undo, Clear, suggestions, Save and Share to chat |
+| `sound_alerts_screen_test.dart` | the switches, the sliders, a test alert for all six categories, the flashing, the buzzing and the log |
+| `connect_screen_test.dart` | sign-in and register validation, contacts, adding a contact, the chat with replies, copy, sign cards and Sign out |
+| `call_screen_test.dart` | the call timer, the draft becoming a caption, the in-call chat, and the call record and transcript a call leaves behind |
+| `profile_screen_test.dart` | the form validators, the live badge preview, Save, Reset and the team credits |
+| `app_smoke_test.dart` | starts the real app, walks all six tabs and opens and closes every pushed screen |
+| `disposal_test.dart` | every screen with a `Timer` cancels it when it closes |
 
 `MANUAL_TEST_CHECKLIST.md` lists the things a test on a real phone has to check
 by hand, such as the flashing alert screen, the vibration and the keyboard.

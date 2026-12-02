@@ -3,7 +3,11 @@
 // alert page, the log and Clear log.
 
 import 'package:flutter/material.dart';
+// SystemChannels lets the test listen for the buzz the alert asks for.
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'package:final_project/app.dart';
 
 import 'package:final_project/data/alert_store.dart';
 import 'package:final_project/data/sound_categories.dart';
@@ -204,6 +208,65 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     Color secondColor = alertBackgroundColor(tester);
     expect(firstColor == secondColor, isFalse);
+  });
+
+  testWidgets('the alert buzzes the phone as strongly as asked', (
+    WidgetTester tester,
+  ) async {
+    useTallTestScreen(tester);
+    List<String> buzzes = [];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (MethodCall call) async {
+        if (call.method == 'HapticFeedback.vibrate') {
+          buzzes.add('${call.arguments}');
+        }
+        return null;
+      },
+    );
+    addTearDown(() {
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      );
+    });
+
+    AlertStore.instance.vibrationStrength = 1.0;
+    await tester.pumpWidget(
+      wrapPage(AlertOverlayScreen(category: soundCategories[0])),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(buzzes.isNotEmpty, isTrue);
+    expect(buzzes[0].contains('heavyImpact'), isTrue);
+  });
+
+  testWidgets('the settings are still there after leaving the tab', (
+    WidgetTester tester,
+  ) async {
+    useTallTestScreen(tester);
+    await tester.pumpWidget(const AslComsApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Alerts'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Start listening'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(SwitchListTile, 'Doorbell'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(Slider).first, const Offset(400, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Strong'), findsOneWidget);
+
+    await tester.tap(find.text('Dictionary'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Alerts'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Listening…'), findsOneWidget);
+    expect(find.text('Strong'), findsOneWidget);
+    expect(AlertStore.instance.isCategoryEnabled('doorbell'), isFalse);
   });
 
   testWidgets('the log keeps at most fifty sounds', (
