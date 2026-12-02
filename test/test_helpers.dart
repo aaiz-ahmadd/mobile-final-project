@@ -5,9 +5,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:final_project/data/alert_store.dart';
+import 'package:final_project/data/auth_store.dart';
+import 'package:final_project/data/chat_store.dart';
 import 'package:final_project/data/favorites_store.dart';
 import 'package:final_project/data/phrase_store.dart';
 import 'package:final_project/data/profile_store.dart';
+import 'package:final_project/data/progress_store.dart';
 import 'package:final_project/theme/app_theme.dart';
 
 /// Gives the test a tall window, so a long page is not cut off and taps
@@ -42,7 +46,11 @@ Future<void> clearSnackBars(WidgetTester tester) async {
 /// Empties every shared store. Tests call this in setUp, because a
 /// singleton keeps its values for the whole test run otherwise.
 void clearAllStores() {
+  AlertStore.instance.clearAll();
+  AuthStore.instance.clearAll();
+  ChatStore.instance.clearAll();
   FavoritesStore.instance.clearAll();
   PhraseStore.instance.clearAll();
   ProfileStore.instance.clearAll();
+  ProgressStore.instance.clearAll();
 }

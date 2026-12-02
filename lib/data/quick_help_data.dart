@@ -11,6 +11,13 @@ const Map<String, List<String>> quickHelpTips = {
     'Tap a sign card to open its frames, notes and steps.',
     'Tap the heart on a sign to keep it under Favorites.',
   ],
+  'connect': [
+    'Sign in with any valid email. Real accounts come with Firebase.',
+    'Tap a contact to open the chat, or use the search box to find one.',
+    'Long-press a message to reply to it or copy it.',
+    'Attach shares a sign card from the dictionary or a saved phrase.',
+    'The call buttons in a chat open the call screen.',
+  ],
   'alerts': [
     'Start listening is ready for the microphone, which comes later.',
     'Switch off the sounds you do not want to be warned about.',

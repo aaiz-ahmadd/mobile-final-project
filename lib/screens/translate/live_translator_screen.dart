@@ -5,16 +5,20 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:final_project/data/chat_store.dart';
 import 'package:final_project/data/phrase_store.dart';
 import 'package:final_project/data/sign_data.dart';
 import 'package:final_project/data/word_list.dart';
 import 'package:final_project/data/word_suggester.dart';
+import 'package:final_project/models/chat_message.dart';
+import 'package:final_project/models/contact.dart';
 import 'package:final_project/models/sign.dart';
 import 'package:final_project/screens/shared/fingerspell_screen.dart';
 import 'package:final_project/screens/shared/large_text_screen.dart';
 import 'package:final_project/theme/app_colors.dart';
 import 'package:final_project/widgets/app_card.dart';
 import 'package:final_project/widgets/asl_header.dart';
+import 'package:final_project/widgets/contact_picker_sheet.dart';
 import 'package:final_project/widgets/dashed_box.dart';
 import 'package:final_project/widgets/outlined_action_button.dart';
 import 'package:final_project/widgets/section_label.dart';
@@ -217,6 +221,34 @@ class _LiveTranslatorScreenState extends State<LiveTranslatorScreen> {
         },
       ),
     );
+  }
+
+  /// Sends the message to one chat of the Connect tab.
+  Future<void> _shareToChat() async {
+    String message = _messageText.trim();
+    if (message.isEmpty) {
+      _showMessage('Write a message first');
+      return;
+    }
+    Contact? contact = await showContactPicker(context);
+    if (!mounted) {
+      return;
+    }
+    if (contact == null) {
+      // The user closed the sheet, or they are not signed in and the
+      // picker has already told them so.
+      return;
+    }
+    ChatStore.instance.addMessage(
+      contact.id,
+      ChatMessage(
+        type: messageTypeText,
+        text: message,
+        isMine: true,
+        time: DateTime.now(),
+      ),
+    );
+    _showMessage('Sent to ${contact.name}');
   }
 
   /// Opens the page that spells the reply out in ASL letters.
@@ -647,7 +679,7 @@ class _LiveTranslatorScreenState extends State<LiveTranslatorScreen> {
               child: OutlinedActionButton(
                 label: 'Share to chat',
                 icon: Icons.send_outlined,
-                onPressed: () => _showMessage('Chat is coming soon'),
+                onPressed: _shareToChat,
               ),
             ),
             const SizedBox(width: 12),

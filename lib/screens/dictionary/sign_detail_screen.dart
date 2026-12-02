@@ -7,13 +7,17 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'package:final_project/data/chat_store.dart';
 import 'package:final_project/data/favorites_store.dart';
 import 'package:final_project/data/sign_data.dart';
+import 'package:final_project/models/chat_message.dart';
+import 'package:final_project/models/contact.dart';
 import 'package:final_project/models/sign.dart';
 import 'package:final_project/screens/dictionary/compare_screen.dart';
 import 'package:final_project/theme/app_colors.dart';
 import 'package:final_project/widgets/app_card.dart';
 import 'package:final_project/widgets/asl_header.dart';
+import 'package:final_project/widgets/contact_picker_sheet.dart';
 import 'package:final_project/widgets/outlined_action_button.dart';
 import 'package:final_project/widgets/section_label.dart';
 import 'package:final_project/widgets/sign_placeholder_image.dart';
@@ -140,6 +144,30 @@ class _SignDetailScreenState extends State<SignDetailScreen> {
         },
       ),
     );
+  }
+
+  /// Sends this sign to one chat of the Connect tab as a sign card.
+  Future<void> _sendToChat() async {
+    Contact? contact = await showContactPicker(context);
+    if (!mounted) {
+      return;
+    }
+    if (contact == null) {
+      // The user closed the sheet, or they are not signed in and the
+      // picker has already told them so.
+      return;
+    }
+    ChatStore.instance.addMessage(
+      contact.id,
+      ChatMessage(
+        type: messageTypeAslCard,
+        text: widget.sign.label,
+        isMine: true,
+        time: DateTime.now(),
+        signId: widget.sign.id,
+      ),
+    );
+    _showMessage('Sent to ${contact.name}');
   }
 
   /// Shows one short message at the bottom of the screen.
@@ -310,7 +338,7 @@ class _SignDetailScreenState extends State<SignDetailScreen> {
           child: OutlinedActionButton(
             label: 'Send to chat',
             icon: Icons.send_outlined,
-            onPressed: () => _showMessage('Chat is coming soon'),
+            onPressed: _sendToChat,
           ),
         ),
         // Only signs that have look-alike signs can be compared.

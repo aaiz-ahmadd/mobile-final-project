@@ -2,18 +2,19 @@
 // and swaps the body when the user taps a tab. The app starts on the
 // Dictionary tab. It also lends its tab switching method to TabNavigator,
 // so a pushed screen can send the user to another tab.
+//
+// All six tabs are built now, so there is no placeholder page left.
 
 import 'package:flutter/material.dart';
 
 import 'package:final_project/data/tab_navigator.dart';
 import 'package:final_project/screens/alerts/sound_alerts_screen.dart';
+import 'package:final_project/screens/connect/connect_screen.dart';
 import 'package:final_project/screens/dictionary/dictionary_screen.dart';
 import 'package:final_project/screens/learn/learn_screen.dart';
 import 'package:final_project/screens/sos/sos_screen.dart';
 import 'package:final_project/screens/translate/live_translator_screen.dart';
 import 'package:final_project/theme/app_colors.dart';
-import 'package:final_project/widgets/asl_header.dart';
-import 'package:final_project/widgets/coming_soon_view.dart';
 
 /// The app shell with the six tabs of ASL Coms.
 class HomeShell extends StatefulWidget {
@@ -50,32 +51,10 @@ class _HomeShellState extends State<HomeShell> {
     });
   }
 
-  /// Builds one of the five tabs that are not finished yet.
-  Widget _buildPlaceholderPage(
-    String title,
-    String pageKey,
-    IconData icon,
-    String description,
-  ) {
-    return Column(
-      children: [
-        AslHeader(title: title, pageKey: pageKey),
-        Expanded(
-          child: ComingSoonView(icon: icon, description: description),
-        ),
-      ],
-    );
-  }
-
   /// Returns the page that belongs to the tab the user selected.
   Widget _buildCurrentPage() {
     if (_selectedIndex == 0) {
-      return _buildPlaceholderPage(
-        'Communication Hub',
-        'connect',
-        Icons.forum_outlined,
-        'Chat and video calls with live sign captions.',
-      );
+      return const ConnectScreen();
     }
     if (_selectedIndex == 1) {
       return const LiveTranslatorScreen();

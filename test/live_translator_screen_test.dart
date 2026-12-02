@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:final_project/data/auth_store.dart';
+import 'package:final_project/data/chat_store.dart';
 import 'package:final_project/data/phrase_store.dart';
 import 'package:final_project/screens/shared/fingerspell_screen.dart';
 import 'package:final_project/screens/shared/large_text_screen.dart';
@@ -226,7 +228,7 @@ void main() {
     await clearSnackBars(tester);
   });
 
-  testWidgets('Speak, Flip camera and Share to chat say coming soon', (
+  testWidgets('Speak and Flip camera say coming soon', (
     WidgetTester tester,
   ) async {
     await openStartedPage(tester);
@@ -240,10 +242,40 @@ void main() {
     await tester.pump();
     expect(find.text('Camera is coming soon'), findsOneWidget);
     await clearSnackBars(tester);
+  });
+
+  testWidgets('Share to chat needs a message and an account', (
+    WidgetTester tester,
+  ) async {
+    await openStartedPage(tester);
 
     await tester.tap(find.text('Share to chat'));
     await tester.pump();
-    expect(find.text('Chat is coming soon'), findsOneWidget);
+    expect(find.text('Write a message first'), findsOneWidget);
+    await clearSnackBars(tester);
+
+    await spellWord(tester, 'HI');
+    await tester.tap(find.text('Share to chat'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sign in on the Connect tab first'), findsOneWidget);
+    await clearSnackBars(tester);
+  });
+
+  testWidgets('Share to chat sends the message to the chosen chat', (
+    WidgetTester tester,
+  ) async {
+    AuthStore.instance.signIn('aaiz@example.com', 'Aaiz');
+    await openStartedPage(tester);
+
+    await spellWord(tester, 'HI');
+    await tester.tap(find.text('Share to chat'));
+    await tester.pumpAndSettle();
+    expect(find.text('Send to'), findsOneWidget);
+
+    await tester.tap(find.text('Sara'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sent to Sara'), findsOneWidget);
+    expect(ChatStore.instance.lastMessageText('sara'), 'HI');
     await clearSnackBars(tester);
   });
 

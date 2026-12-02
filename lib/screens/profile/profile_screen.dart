@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:final_project/data/auth_store.dart';
 import 'package:final_project/data/profile_store.dart';
 import 'package:final_project/data/team_data.dart';
 import 'package:final_project/models/user_profile.dart';
@@ -523,16 +524,74 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  /// Builds the account row, which is switched off until we add login.
+  /// Builds the account row: who is signed in on the Connect tab, with a
+  /// Sign out button, or a line that points at the Connect tab.
   Widget _buildAccountCard() {
+    if (!AuthStore.instance.isSignedIn) {
+      return AppCard(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+        child: const ListTile(
+          leading: Icon(Icons.lock_outline),
+          title: Text('Sign in on the Connect tab'),
+          subtitle: Text('Chat and calls need an account.'),
+        ),
+      );
+    }
     return AppCard(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-      child: const ListTile(
-        enabled: false,
-        leading: Icon(Icons.lock_outline),
-        title: Text('Sign-in and account — coming soon'),
+      child: Column(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.person_outline),
+            title: Text('Signed in as ${AuthStore.instance.email}'),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+            child: SizedBox(
+              width: double.infinity,
+              child: OutlinedActionButton(
+                label: 'Sign out',
+                icon: Icons.logout,
+                onPressed: _confirmSignOut,
+              ),
+            ),
+          ),
+        ],
       ),
     );
+  }
+
+  /// Asks the user to confirm before signing out.
+  void _confirmSignOut() {
+    showDialog<void>(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          title: const Text('Sign out?'),
+          content: const Text('You can sign in again on the Connect tab.'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () => _signOut(dialogContext),
+              child: const Text('Sign out'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  /// Closes the dialog and signs the user out.
+  void _signOut(BuildContext dialogContext) {
+    Navigator.pop(dialogContext);
+    AuthStore.instance.signOut();
+    // The card reads the store, so an empty setState redraws it.
+    setState(() {});
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Signed out')));
   }
 
   /// Builds one team member row, with a divider under all but the last.

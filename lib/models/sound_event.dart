@@ -2,6 +2,8 @@
 // It remembers which category was alerted, whether it was a test alert and
 // when it happened, so the log can show the time next to the category.
 
+import 'package:final_project/data/time_format.dart';
+
 /// One entry of the sound log.
 class SoundEvent {
   const SoundEvent({
@@ -21,14 +23,6 @@ class SoundEvent {
 
   /// Returns the time as hh:mm, for example '09:05'.
   String clockTime() {
-    return '${_twoDigits(time.hour)}:${_twoDigits(time.minute)}';
-  }
-
-  /// Puts a 0 in front of a single digit, so 9 becomes '09'.
-  String _twoDigits(int number) {
-    if (number < 10) {
-      return '0$number';
-    }
-    return '$number';
+    return clockTimeOf(time);
   }
 }
