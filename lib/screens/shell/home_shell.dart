@@ -1,10 +1,13 @@
 // The main screen of the app. It holds the six-tab bottom navigation bar
 // and swaps the body when the user taps a tab. The app starts on the
-// Dictionary tab, which is the tab that is fully built in this version.
+// Dictionary tab. It also lends its tab switching method to TabNavigator,
+// so a pushed screen can send the user to another tab.
 
 import 'package:flutter/material.dart';
 
+import 'package:final_project/data/tab_navigator.dart';
 import 'package:final_project/screens/dictionary/dictionary_screen.dart';
+import 'package:final_project/screens/sos/sos_screen.dart';
 import 'package:final_project/theme/app_colors.dart';
 import 'package:final_project/widgets/asl_header.dart';
 import 'package:final_project/widgets/coming_soon_view.dart';
@@ -20,6 +23,22 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   /// Which tab is open. 3 is the Dictionary tab, where the app starts.
   int _selectedIndex = 3;
+
+  @override
+  void initState() {
+    super.initState();
+    // Other screens cannot reach this state object, so the tab switching
+    // method is handed to TabNavigator, which every screen can read.
+    TabNavigator.instance.goToTab = _onTabSelected;
+  }
+
+  @override
+  void dispose() {
+    // The method belongs to a state object that is going away, so it must
+    // not be left behind in TabNavigator.
+    TabNavigator.instance.goToTab = null;
+    super.dispose();
+  }
 
   /// Remembers the tab the user tapped and rebuilds the body.
   void _onTabSelected(int index) {
@@ -75,12 +94,7 @@ class _HomeShellState extends State<HomeShell> {
       return const DictionaryScreen();
     }
     if (_selectedIndex == 4) {
-      return _buildPlaceholderPage(
-        'Emergency Communicator',
-        'sos',
-        Icons.sos,
-        'Emergency phrases and I AM DEAF badge.',
-      );
+      return const SosScreen();
     }
     return _buildPlaceholderPage(
       'Sound Alerts',

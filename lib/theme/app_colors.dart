@@ -44,4 +44,17 @@ class AppColors {
 
   /// "Saved" and other success confirmations.
   static const Color success = Color(0xFF2E7D32);
+
+  /// Warnings, such as "No sign detected" on the camera screens.
+  static const Color warning = Color(0xFFF9A825);
+
+  /// The quick phrases of the Police category on the SOS page.
+  /// Medical uses danger, General uses primary and Saved uses textMuted.
+  static const Color phrasePolice = Color(0xFF1565C0);
+
+  /// The quick phrases of the Food category on the SOS page.
+  static const Color phraseFood = Color(0xFFEF6C00);
+
+  /// The quick phrases of the Travel category on the SOS page.
+  static const Color phraseTravel = Color(0xFF6A1B9A);
 }

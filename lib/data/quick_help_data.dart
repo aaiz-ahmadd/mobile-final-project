@@ -11,6 +11,14 @@ const Map<String, List<String>> quickHelpTips = {
     'Tap a sign card to open its frames, notes and steps.',
     'Tap the heart on a sign to keep it under Favorites.',
   ],
+  'sos': [
+    'The red badge at the top shows the ID badge text from your Profile.',
+    'Tap a quick phrase, or type your own message in the box.',
+    'Flip 180° turns the message upside down for the person facing you.',
+    'Full screen shows the message as large as the phone allows.',
+    'Save phrase keeps a message under the Saved chip. Long-press a saved '
+        'phrase to delete it.',
+  ],
   'profile': [
     'Your name and hearing status appear at the top of this page.',
     'The ID badge text is what the SOS page will show to other people.',
