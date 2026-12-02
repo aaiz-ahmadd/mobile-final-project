@@ -16,6 +16,7 @@ class AslHeader extends StatelessWidget {
     required this.pageKey,
     this.showBackButton = false,
     this.showProfileButton = true,
+    this.onProfileClosed,
   });
 
   /// The large page title, for example "ASL Dictionary".
@@ -29,6 +30,11 @@ class AslHeader extends StatelessWidget {
 
   /// False on the Profile screen itself, because we are already there.
   final bool showProfileButton;
+
+  /// Called after the Profile page is closed again. A page that shows
+  /// profile data, such as the SOS badge, passes a method that calls
+  /// setState here, so the page does not keep showing the old values.
+  final VoidCallback? onProfileClosed;
 
   /// Shows the Quick help tips of this page in a dialog.
   void _openQuickHelp(BuildContext context) {
@@ -76,9 +82,10 @@ class AslHeader extends StatelessWidget {
     return rows;
   }
 
-  /// Opens the Profile screen on top of the current page.
-  void _openProfile(BuildContext context) {
-    Navigator.push(
+  /// Opens the Profile screen on top of the current page and tells the page
+  /// underneath once the user comes back.
+  Future<void> _openProfile(BuildContext context) async {
+    await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (BuildContext routeContext) {
@@ -86,6 +93,11 @@ class AslHeader extends StatelessWidget {
         },
       ),
     );
+    if (onProfileClosed != null) {
+      // The page that owns this header asked to be told, so it is called
+      // here. The page itself checks whether it is still on screen.
+      onProfileClosed!();
+    }
   }
 
   /// Builds one small white outlined pill button for the header.

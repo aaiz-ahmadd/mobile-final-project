@@ -35,4 +35,10 @@ class PhraseStore {
   void removeSavedPhrase(String text) {
     savedPhrases.remove(text);
   }
+
+  /// Empties the list. There is one shared copy of this store, so the tests
+  /// call this in setUp to make sure one test cannot affect the next one.
+  void clearAll() {
+    savedPhrases.clear();
+  }
 }

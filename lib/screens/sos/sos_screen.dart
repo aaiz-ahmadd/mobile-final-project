@@ -133,6 +133,15 @@ class _SosScreenState extends State<SosScreen> {
     setState(() {});
   }
 
+  /// Redraws the page after the Profile screen is closed, so a new badge
+  /// text appears straight away.
+  void _onProfileClosed() {
+    if (!mounted) {
+      return;
+    }
+    setState(() {});
+  }
+
   /// Asks the user to confirm before a saved phrase is deleted.
   void _confirmDeletePhrase(String phrase) {
     showDialog<void>(
@@ -494,7 +503,11 @@ class _SosScreenState extends State<SosScreen> {
     String badgeText = ProfileStore.instance.currentProfile.badgeText;
     return Column(
       children: [
-        const AslHeader(title: 'Emergency Communicator', pageKey: 'sos'),
+        AslHeader(
+          title: 'Emergency Communicator',
+          pageKey: 'sos',
+          onProfileClosed: _onProfileClosed,
+        ),
         Expanded(child: _buildBody(badgeText)),
       ],
     );

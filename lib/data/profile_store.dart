@@ -23,4 +23,11 @@ class ProfileStore {
   void resetToDefaults() {
     currentProfile = buildDefaultProfile();
   }
+
+  /// The same reset under the name every store uses. There is one shared
+  /// copy of this store, so the tests call this in setUp to make sure one
+  /// test cannot affect the next one.
+  void clearAll() {
+    resetToDefaults();
+  }
 }

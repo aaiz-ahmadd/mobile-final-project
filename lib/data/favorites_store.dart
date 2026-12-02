@@ -26,4 +26,10 @@ class FavoritesStore {
     favoriteSignIds.add(signId);
     return true;
   }
+
+  /// Empties the list. There is one shared copy of this store, so the tests
+  /// call this in setUp to make sure one test cannot affect the next one.
+  void clearAll() {
+    favoriteSignIds.clear();
+  }
 }
