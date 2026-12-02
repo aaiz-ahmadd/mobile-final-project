@@ -23,6 +23,7 @@ class ProgressTab extends StatefulWidget {
   State<ProgressTab> createState() => _ProgressTabState();
 }
 
+/// Redraws the progress numbers after the user resets them.
 class _ProgressTabState extends State<ProgressTab> {
   /// Asks the user to confirm, then forgets every quiz result.
   void _confirmReset() {

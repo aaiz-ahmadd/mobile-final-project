@@ -26,6 +26,7 @@ class LessonScreen extends StatefulWidget {
   State<LessonScreen> createState() => _LessonScreenState();
 }
 
+/// Holds the page controller and which sign of the lesson is on screen.
 class _LessonScreenState extends State<LessonScreen> {
   /// Moves the PageView when the Previous and Next buttons are tapped.
   final PageController _pageController = PageController();

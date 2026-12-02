@@ -24,6 +24,7 @@ class HomeShell extends StatefulWidget {
   State<HomeShell> createState() => _HomeShellState();
 }
 
+/// Holds which of the six tabs is open.
 class _HomeShellState extends State<HomeShell> {
   /// Which tab is open. 3 is the Dictionary tab, where the app starts.
   int _selectedIndex = 3;

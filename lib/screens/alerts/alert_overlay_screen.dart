@@ -35,6 +35,7 @@ class AlertOverlayScreen extends StatefulWidget {
   State<AlertOverlayScreen> createState() => _AlertOverlayScreenState();
 }
 
+/// Holds the flashing state of the alert while it is on screen.
 class _AlertOverlayScreenState extends State<AlertOverlayScreen> {
   /// The timer that flashes the background and buzzes the phone.
   Timer? _flashTimer;

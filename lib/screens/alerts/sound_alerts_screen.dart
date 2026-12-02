@@ -50,6 +50,7 @@ class SoundAlertsScreen extends StatefulWidget {
   State<SoundAlertsScreen> createState() => _SoundAlertsScreenState();
 }
 
+/// Holds which test sound is chosen and redraws the page after a change.
 class _SoundAlertsScreenState extends State<SoundAlertsScreen> {
   /// Which category the Test alert button will show.
   String _testCategoryId = soundCategories[0].id;

@@ -35,6 +35,7 @@ class SignDetailScreen extends StatefulWidget {
   State<SignDetailScreen> createState() => _SignDetailScreenState();
 }
 
+/// Holds the frame on screen, the favorite state and the replay timer.
 class _SignDetailScreenState extends State<SignDetailScreen> {
   /// Which frame is on screen, counting from 0.
   int _frameIndex = 0;

@@ -21,6 +21,7 @@ class RegisterScreen extends StatefulWidget {
   State<RegisterScreen> createState() => _RegisterScreenState();
 }
 
+/// Holds the fields and the hearing status of the register form.
 class _RegisterScreenState extends State<RegisterScreen> {
   /// Checks every field of the form together.
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();

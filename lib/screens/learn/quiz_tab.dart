@@ -25,6 +25,7 @@ class QuizTab extends StatefulWidget {
   State<QuizTab> createState() => _QuizTabState();
 }
 
+/// Holds the quiz settings, the questions and the answers so far.
 class _QuizTabState extends State<QuizTab> {
   /// The chosen category: 'alphabet', 'greetings' or 'everyday'.
   String _category = 'alphabet';

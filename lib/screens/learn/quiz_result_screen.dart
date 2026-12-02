@@ -42,6 +42,7 @@ class QuizResultScreen extends StatefulWidget {
   State<QuizResultScreen> createState() => _QuizResultScreenState();
 }
 
+/// Holds whether the list of mistakes is open.
 class _QuizResultScreenState extends State<QuizResultScreen> {
   /// True while the list of mistakes is open.
   bool _showMistakes = false;

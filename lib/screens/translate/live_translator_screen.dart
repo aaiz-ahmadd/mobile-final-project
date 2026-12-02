@@ -15,15 +15,13 @@ import 'package:final_project/models/contact.dart';
 import 'package:final_project/models/sign.dart';
 import 'package:final_project/screens/shared/fingerspell_screen.dart';
 import 'package:final_project/screens/shared/large_text_screen.dart';
+import 'package:final_project/screens/translate/translate_cards.dart';
 import 'package:final_project/theme/app_colors.dart';
 import 'package:final_project/widgets/app_card.dart';
 import 'package:final_project/widgets/asl_header.dart';
 import 'package:final_project/widgets/contact_picker_sheet.dart';
-import 'package:final_project/widgets/dashed_box.dart';
 import 'package:final_project/widgets/outlined_action_button.dart';
 import 'package:final_project/widgets/section_label.dart';
-import 'package:final_project/widgets/status_badge.dart';
-import 'package:final_project/widgets/tag_pill.dart';
 
 /// The key of the demo strip button that adds a space.
 const String spaceKey = 'Space';
@@ -39,6 +37,7 @@ class LiveTranslatorScreen extends StatefulWidget {
   State<LiveTranslatorScreen> createState() => _LiveTranslatorScreenState();
 }
 
+/// Holds the status, the prediction, the message and its history.
 class _LiveTranslatorScreenState extends State<LiveTranslatorScreen> {
   /// Holds the confirmed message.
   final TextEditingController _messageController = TextEditingController();
@@ -399,211 +398,6 @@ class _LiveTranslatorScreenState extends State<LiveTranslatorScreen> {
     );
   }
 
-  /// Returns the status pill of the camera area.
-  Widget _buildStatusBadge() {
-    if (_isListening) {
-      return const StatusBadge(text: 'Ready', color: AppColors.success);
-    }
-    return const StatusBadge(text: 'Paused', color: AppColors.textMuted);
-  }
-
-  /// Builds the camera area with its status pill and two buttons.
-  Widget _buildCameraCard() {
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Expanded(child: SectionLabel(text: 'Camera')),
-              _buildStatusBadge(),
-            ],
-          ),
-          const SizedBox(height: 10),
-          DashedBox(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
-            child: Column(
-              children: [
-                const Icon(
-                  Icons.videocam_off_outlined,
-                  size: 48,
-                  color: AppColors.textMuted,
-                ),
-                const SizedBox(height: 10),
-                const Text(
-                  'Camera preview coming soon',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                const Text(
-                  'Keep your hand inside this frame when the camera works.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: AppColors.textMuted, fontSize: 12),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedActionButton(
-                  label: _startButtonLabel(),
-                  icon: _startButtonIcon(),
-                  onPressed: _toggleListening,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: OutlinedActionButton(
-                  label: 'Flip camera',
-                  icon: Icons.flip_camera_android_outlined,
-                  onPressed: () => _showMessage('Camera is coming soon'),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Returns the text of the Start and Pause button.
-  String _startButtonLabel() {
-    if (_isListening) {
-      return 'Pause';
-    }
-    return 'Start';
-  }
-
-  /// Returns the icon of the Start and Pause button.
-  IconData _startButtonIcon() {
-    if (_isListening) {
-      return Icons.pause;
-    }
-    return Icons.play_arrow;
-  }
-
-  /// Builds one small button of the demo letter strip. The strip scrolls
-  /// sideways, so every key keeps a small gap on its right.
-  Widget _buildDemoKey(String key) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: SizedBox(
-        width: _demoKeyWidth(key),
-        child: OutlinedActionButton(
-          label: key,
-          onPressed: () => _onDemoKeyTapped(key),
-        ),
-      ),
-    );
-  }
-
-  /// Returns how wide one demo key is. Space and Del need more room than
-  /// a single letter.
-  double _demoKeyWidth(String key) {
-    if (key == spaceKey || key == deleteKey) {
-      return 78;
-    }
-    return 52;
-  }
-
-  /// Builds the demo letter strip that stands in for the camera.
-  Widget _buildDemoInputCard() {
-    List<String> keys = _demoKeys();
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Expanded(child: SectionLabel(text: 'Demo input')),
-              const TagPill(text: 'Demo'),
-            ],
-          ),
-          const SizedBox(height: 6),
-          const Text(
-            'Demo input: replaces the camera until the sign model is added.',
-            style: TextStyle(color: AppColors.textMuted, fontSize: 12),
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            height: 48,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: keys.length,
-              itemBuilder: (BuildContext listContext, int index) {
-                return _buildDemoKey(keys[index]);
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Builds the big pill that shows the predicted letter.
-  Widget _buildPredictionPill() {
-    String letter = _predictedLetter;
-    if (letter.isEmpty) {
-      letter = '—';
-    }
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.primaryLight,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 10),
-      child: Text(
-        letter,
-        style: const TextStyle(
-          color: AppColors.primaryDark,
-          fontSize: 40,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    );
-  }
-
-  /// Builds the live prediction card with Accept and Alternative.
-  Widget _buildPredictionCard() {
-    String alternative = _alternativeLetter();
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SectionLabel(text: 'Live prediction'),
-          const SizedBox(height: 10),
-          Center(child: _buildPredictionPill()),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedActionButton(
-              label: 'Accept letter',
-              icon: Icons.check,
-              onPressed: _acceptAction(),
-            ),
-          ),
-          // The alternative only exists for letters that have look-alikes.
-          if (alternative.isNotEmpty) const SizedBox(height: 12),
-          if (alternative.isNotEmpty)
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedActionButton(
-                label: 'Alternative: $alternative',
-                onPressed: () => _acceptLetter(alternative),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
   /// Builds up to three word suggestion chips.
   Widget _buildSuggestionCard(List<String> suggestions) {
     List<Widget> chips = [];
@@ -744,71 +538,6 @@ class _LiveTranslatorScreenState extends State<LiveTranslatorScreen> {
     );
   }
 
-  /// Builds the highlighted card with the reply and its ASL button.
-  Widget _buildReplyPreview() {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: AppColors.primaryLight,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      padding: const EdgeInsets.all(12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            _replyText,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedActionButton(
-              label: 'Show in ASL',
-              icon: Icons.sign_language,
-              onPressed: _openReplyInAsl,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Builds the card where the other person types their reply.
-  Widget _buildReplyCard() {
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SectionLabel(text: "Other person's reply"),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _replyController,
-                  onChanged: _onReplyChanged,
-                  decoration: const InputDecoration(hintText: 'Type a reply…'),
-                ),
-              ),
-              IconButton(
-                onPressed: () => _showMessage('Speech to text is coming soon'),
-                icon: const Icon(Icons.mic_none_outlined),
-                tooltip: 'Speak the reply',
-              ),
-            ],
-          ),
-          if (_replyText.trim().isNotEmpty) const SizedBox(height: 12),
-          if (_replyText.trim().isNotEmpty) _buildReplyPreview(),
-        ],
-      ),
-    );
-  }
-
   /// Builds the scrolling body under the page header.
   Widget _buildBody() {
     List<String> suggestions = suggestWords(_partialWord(), _situation);
@@ -821,11 +550,20 @@ class _LiveTranslatorScreenState extends State<LiveTranslatorScreen> {
           const SizedBox(height: 12),
           _buildSituationRow(),
           const SizedBox(height: 12),
-          _buildCameraCard(),
+          TranslateCameraCard(
+            isListening: _isListening,
+            onStartTapped: _toggleListening,
+            onFlipTapped: () => _showMessage('Camera is coming soon'),
+          ),
           const SizedBox(height: 12),
-          _buildDemoInputCard(),
+          DemoInputCard(keys: _demoKeys(), onKeyTapped: _onDemoKeyTapped),
           const SizedBox(height: 12),
-          _buildPredictionCard(),
+          PredictionCard(
+            predictedLetter: _predictedLetter,
+            alternativeLetter: _alternativeLetter(),
+            onAcceptTapped: _acceptAction(),
+            onAlternativeTapped: () => _acceptLetter(_alternativeLetter()),
+          ),
           const SizedBox(height: 12),
           if (suggestions.isNotEmpty) _buildSuggestionCard(suggestions),
           if (suggestions.isNotEmpty) const SizedBox(height: 12),
@@ -833,7 +571,14 @@ class _LiveTranslatorScreenState extends State<LiveTranslatorScreen> {
           const SizedBox(height: 12),
           _buildSituationPhraseCard(),
           const SizedBox(height: 12),
-          _buildReplyCard(),
+          ReplyCard(
+            replyController: _replyController,
+            replyText: _replyText,
+            onReplyChanged: _onReplyChanged,
+            onMicrophoneTapped: () =>
+                _showMessage('Speech to text is coming soon'),
+            onShowInAslTapped: _openReplyInAsl,
+          ),
         ],
       ),
     );

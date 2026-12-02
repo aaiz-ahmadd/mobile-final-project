@@ -25,6 +25,7 @@ class ProfileScreen extends StatefulWidget {
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
+/// Holds the text fields and the chosen values of the profile form.
 class _ProfileScreenState extends State<ProfileScreen> {
   /// The key that lets the Save button run every field validator.
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();

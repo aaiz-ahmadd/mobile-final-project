@@ -37,6 +37,7 @@ class FingerspellScreen extends StatefulWidget {
   State<FingerspellScreen> createState() => _FingerspellScreenState();
 }
 
+/// Holds the letters to spell, the step on screen and the timer.
 class _FingerspellScreenState extends State<FingerspellScreen> {
   /// One entry per letter of the message, plus a pause between words.
   List<String> _steps = [];

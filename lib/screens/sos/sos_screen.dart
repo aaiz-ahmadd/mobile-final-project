@@ -26,6 +26,7 @@ class SosScreen extends StatefulWidget {
   State<SosScreen> createState() => _SosScreenState();
 }
 
+/// Holds the message, the flip state and the chosen phrase category.
 class _SosScreenState extends State<SosScreen> {
   /// Holds the message the user typed or picked.
   final TextEditingController _messageController = TextEditingController();

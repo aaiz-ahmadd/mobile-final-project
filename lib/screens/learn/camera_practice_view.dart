@@ -26,6 +26,7 @@ class CameraPracticeView extends StatefulWidget {
   State<CameraPracticeView> createState() => _CameraPracticeViewState();
 }
 
+/// Holds which letter of the alphabet is the practice target.
 class _CameraPracticeViewState extends State<CameraPracticeView> {
   /// The 26 letter signs, in A to Z order.
   final List<Sign> _letters = alphabetSigns();

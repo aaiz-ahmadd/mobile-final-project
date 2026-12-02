@@ -42,6 +42,7 @@ class LargeTextScreen extends StatefulWidget {
   State<LargeTextScreen> createState() => _LargeTextScreenState();
 }
 
+/// Holds whether the message is turned upside down.
 class _LargeTextScreenState extends State<LargeTextScreen> {
   /// True while the message is turned upside down.
   bool _isFlipped = false;

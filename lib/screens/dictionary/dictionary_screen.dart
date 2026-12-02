@@ -24,6 +24,7 @@ class DictionaryScreen extends StatefulWidget {
   State<DictionaryScreen> createState() => _DictionaryScreenState();
 }
 
+/// Holds the search text, the filters and the last opened sign.
 class _DictionaryScreenState extends State<DictionaryScreen> {
   /// Holds the text the user typed in the search box.
   final TextEditingController _searchController = TextEditingController();

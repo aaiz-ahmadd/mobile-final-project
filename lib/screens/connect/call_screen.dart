@@ -14,13 +14,10 @@ import 'package:final_project/data/time_format.dart';
 import 'package:final_project/models/call_record.dart';
 import 'package:final_project/models/chat_message.dart';
 import 'package:final_project/models/contact.dart';
+import 'package:final_project/screens/connect/call_cards.dart';
 import 'package:final_project/screens/connect/call_controls.dart';
 import 'package:final_project/screens/connect/call_video_area.dart';
 import 'package:final_project/theme/app_colors.dart';
-import 'package:final_project/widgets/app_card.dart';
-import 'package:final_project/widgets/outlined_action_button.dart';
-import 'package:final_project/widgets/section_label.dart';
-import 'package:final_project/widgets/tag_pill.dart';
 
 /// The caption the other person "says" when the call starts. It is sample
 /// text, because speech to text is not in this version yet.
@@ -40,6 +37,7 @@ class CallScreen extends StatefulWidget {
   State<CallScreen> createState() => _CallScreenState();
 }
 
+/// Holds everything that changes during a call: the timer, the switches, the draft, the captions and the transcript.
 class _CallScreenState extends State<CallScreen> {
   /// Holds the draft the signs will fill in later.
   final TextEditingController _draftController = TextEditingController();
@@ -261,152 +259,6 @@ class _CallScreenState extends State<CallScreen> {
     );
   }
 
-  /// Builds the card that will be filled by the sign model later.
-  Widget _buildRecognitionCard() {
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Expanded(child: SectionLabel(text: 'My recognition')),
-              const TagPill(text: 'Demo'),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'Mode: Alphabet · $_recognitionStatus',
-            style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
-          ),
-          const SizedBox(height: 10),
-          TextField(
-            controller: _draftController,
-            onChanged: _onDraftChanged,
-            decoration: const InputDecoration(
-              labelText: 'Draft',
-              hintText: 'Type to try it, signs will fill this later',
-            ),
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedActionButton(
-              label: 'Confirm & Share',
-              icon: Icons.check,
-              onPressed: _confirmAndShare,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Builds the card with the latest caption of the other person.
-  Widget _buildCaptionCard() {
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: SectionLabel(
-                  text: '${widget.contact.name} · Speech captions',
-                ),
-              ),
-              const TagPill(text: 'Sample caption'),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            _latestCaption(),
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Builds one line of the in-call chat list.
-  Widget _buildChatLine(ChatMessage message) {
-    String who = widget.contact.name;
-    if (message.isMine) {
-      who = 'You';
-    }
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Text(
-        '${message.clockTime()} $who: ${message.text}',
-        style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
-      ),
-    );
-  }
-
-  /// Builds the newest few lines of the chat with this contact.
-  List<Widget> _buildChatLines() {
-    List<ChatMessage> messages = ChatStore.instance.messagesFor(
-      widget.contact.id,
-    );
-    List<Widget> lines = [];
-    if (messages.isEmpty) {
-      lines.add(
-        const Text(
-          'No messages in this chat yet.',
-          style: TextStyle(color: AppColors.textMuted, fontSize: 13),
-        ),
-      );
-      return lines;
-    }
-    // Only the last four lines are shown, so the panel stays small.
-    int firstIndex = messages.length - 4;
-    if (firstIndex < 0) {
-      firstIndex = 0;
-    }
-    for (int index = firstIndex; index < messages.length; index++) {
-      lines.add(_buildChatLine(messages[index]));
-    }
-    return lines;
-  }
-
-  /// Builds the chat panel that can be opened during the call.
-  Widget _buildChatPanel() {
-    return AppCard(
-      padding: EdgeInsets.zero,
-      child: ExpansionTile(
-        title: const Text('Chat during call'),
-        childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: _buildChatLines(),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _chatController,
-                  decoration: const InputDecoration(
-                    hintText: 'Type a message…',
-                  ),
-                ),
-              ),
-              IconButton(
-                onPressed: _sendChatMessage,
-                icon: const Icon(Icons.send, color: AppColors.primary),
-                tooltip: 'Send in call',
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
   /// Builds the two control rows at the bottom of the page.
   Widget _buildControls() {
     return CallControls(
@@ -438,11 +290,26 @@ class _CallScreenState extends State<CallScreen> {
             isCameraOn: _isCameraOn,
           ),
           const SizedBox(height: 12),
-          if (_areSignsOn) _buildRecognitionCard(),
+          if (_areSignsOn)
+            CallRecognitionCard(
+              draftController: _draftController,
+              status: _recognitionStatus,
+              onDraftChanged: _onDraftChanged,
+              onConfirmTapped: _confirmAndShare,
+            ),
           if (_areSignsOn) const SizedBox(height: 12),
-          if (_areCaptionsOn) _buildCaptionCard(),
+          if (_areCaptionsOn)
+            CallCaptionCard(
+              contactName: widget.contact.name,
+              latestCaption: _latestCaption(),
+            ),
           if (_areCaptionsOn) const SizedBox(height: 12),
-          _buildChatPanel(),
+          CallChatPanel(
+            contactName: widget.contact.name,
+            messages: ChatStore.instance.messagesFor(widget.contact.id),
+            chatController: _chatController,
+            onSendTapped: _sendChatMessage,
+          ),
           const SizedBox(height: 12),
           _buildControls(),
         ],

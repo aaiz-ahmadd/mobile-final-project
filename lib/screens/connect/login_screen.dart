@@ -30,6 +30,7 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
+/// Holds the two text fields of the sign-in form.
 class _LoginScreenState extends State<LoginScreen> {
   /// Checks the two fields of the form together.
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();

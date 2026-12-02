@@ -27,6 +27,7 @@ class CompareScreen extends StatefulWidget {
   State<CompareScreen> createState() => _CompareScreenState();
 }
 
+/// Holds the two signs the user picked to compare.
 class _CompareScreenState extends State<CompareScreen> {
   /// The id chosen in the left dropdown, or null when it is still empty.
   String? _leftSignId;

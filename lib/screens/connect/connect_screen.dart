@@ -18,6 +18,7 @@ class ConnectScreen extends StatefulWidget {
   State<ConnectScreen> createState() => _ConnectScreenState();
 }
 
+/// Redraws the Connect tab when the user signs in or out.
 class _ConnectScreenState extends State<ConnectScreen> {
   /// Redraws the tab after a sign-in, so the chats appear.
   void _onSignedIn() {

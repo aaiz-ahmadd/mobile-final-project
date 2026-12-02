@@ -32,6 +32,7 @@ class ChatScreen extends StatefulWidget {
   State<ChatScreen> createState() => _ChatScreenState();
 }
 
+/// Holds the message being typed and the message being replied to.
 class _ChatScreenState extends State<ChatScreen> {
   /// Holds the message the user is typing.
   final TextEditingController _composerController = TextEditingController();

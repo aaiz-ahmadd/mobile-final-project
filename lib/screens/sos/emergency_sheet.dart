@@ -36,6 +36,7 @@ class EmergencySheet extends StatefulWidget {
   State<EmergencySheet> createState() => _EmergencySheetState();
 }
 
+/// Redraws the sheet after the user adds a contact on the Profile page.
 class _EmergencySheetState extends State<EmergencySheet> {
   /// Shows one short message at the bottom of the screen.
   void _showMessage(String message) {
