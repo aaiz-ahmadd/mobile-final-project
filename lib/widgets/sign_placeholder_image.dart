@@ -12,6 +12,7 @@ class SignPlaceholderImage extends StatelessWidget {
     super.key,
     required this.label,
     this.isCompact = false,
+    this.showLabel = true,
   });
 
   /// The label of the sign, for example 'A' or 'Hello'.
@@ -19,6 +20,10 @@ class SignPlaceholderImage extends StatelessWidget {
 
   /// True inside the small grid cards, where there is less room.
   final bool isCompact;
+
+  /// False in a quiz question, where showing the label would give the
+  /// answer away. A question mark is shown instead.
+  final bool showLabel;
 
   /// Picks the icon size for the small and the large version.
   double _iconSize() {
@@ -34,6 +39,15 @@ class SignPlaceholderImage extends StatelessWidget {
       return 16;
     }
     return 34;
+  }
+
+  /// Returns the text drawn in the box: the label of the sign, or a
+  /// question mark when the label has to stay hidden.
+  String _boxText() {
+    if (showLabel) {
+      return label;
+    }
+    return '?';
   }
 
   /// Picks the padding, which is tighter inside the small grid cards.
@@ -68,7 +82,7 @@ class SignPlaceholderImage extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              label,
+              _boxText(),
               maxLines: 1,
               textAlign: TextAlign.center,
               style: TextStyle(

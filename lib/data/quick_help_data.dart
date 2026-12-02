@@ -11,6 +11,13 @@ const Map<String, List<String>> quickHelpTips = {
     'Tap a sign card to open its frames, notes and steps.',
     'Tap the heart on a sign to keep it under Favorites.',
   ],
+  'learn': [
+    'Lessons walk you through the alphabet, greetings and everyday words.',
+    'Swipe a lesson left or right, or use the Previous and Next buttons.',
+    'Quiz asks five questions. Intermediate uses look-alike signs.',
+    'Camera Practice steps through A to Z while the camera is being built.',
+    'Progress shows your best score and the signs you get wrong most.',
+  ],
   'sos': [
     'The red badge at the top shows the ID badge text from your Profile.',
     'Tap a quick phrase, or type your own message in the box.',

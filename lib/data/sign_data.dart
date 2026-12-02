@@ -147,6 +147,18 @@ Sign _buildWordSign(String id, String label, String category, String hands) {
   );
 }
 
+/// Returns the 26 letter signs in A to Z order. The Learn camera practice
+/// and the fingerspelling slideshow both step through this list.
+List<Sign> alphabetSigns() {
+  List<Sign> letters = [];
+  for (Sign sign in allSigns) {
+    if (sign.category == 'alphabet') {
+      letters.add(sign);
+    }
+  }
+  return letters;
+}
+
 /// Returns the sign with this id, or null when the id is unknown.
 Sign? findSignById(String signId) {
   for (Sign sign in allSigns) {

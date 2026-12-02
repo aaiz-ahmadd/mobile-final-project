@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import 'package:final_project/data/tab_navigator.dart';
 import 'package:final_project/screens/dictionary/dictionary_screen.dart';
+import 'package:final_project/screens/learn/learn_screen.dart';
 import 'package:final_project/screens/sos/sos_screen.dart';
 import 'package:final_project/theme/app_colors.dart';
 import 'package:final_project/widgets/asl_header.dart';
@@ -83,12 +84,7 @@ class _HomeShellState extends State<HomeShell> {
       );
     }
     if (_selectedIndex == 2) {
-      return _buildPlaceholderPage(
-        'Learn & Practice',
-        'learn',
-        Icons.school_outlined,
-        'Lessons, quizzes and camera practice.',
-      );
+      return const LearnScreen();
     }
     if (_selectedIndex == 3) {
       return const DictionaryScreen();
