@@ -14,6 +14,7 @@ import 'package:final_project/data/sign_data.dart';
 import 'package:final_project/models/chat_message.dart';
 import 'package:final_project/models/contact.dart';
 import 'package:final_project/models/sign.dart';
+import 'package:final_project/screens/connect/call_screen.dart';
 import 'package:final_project/screens/dictionary/sign_detail_screen.dart';
 import 'package:final_project/theme/app_colors.dart';
 import 'package:final_project/widgets/message_bubble.dart';
@@ -499,9 +500,21 @@ class _ChatScreenState extends State<ChatScreen> {
     ];
   }
 
-  /// Starts a call with this contact.
-  void _startCall(bool isVideo) {
-    _showMessage('Calling is coming soon');
+  /// Opens the call screen, then refreshes the chat, because a finished
+  /// call leaves a summary message in this thread.
+  Future<void> _startCall(bool isVideo) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (BuildContext routeContext) {
+          return CallScreen(contact: widget.contact, isVideo: isVideo);
+        },
+      ),
+    );
+    if (!mounted) {
+      return;
+    }
+    setState(() {});
   }
 
   @override

@@ -14,6 +14,7 @@ import 'package:final_project/models/chat_message.dart';
 import 'package:final_project/models/contact.dart';
 import 'package:final_project/models/sign.dart';
 import 'package:final_project/screens/dictionary/compare_screen.dart';
+import 'package:final_project/screens/learn/camera_practice_screen.dart';
 import 'package:final_project/theme/app_colors.dart';
 import 'package:final_project/widgets/app_card.dart';
 import 'package:final_project/widgets/asl_header.dart';
@@ -141,6 +142,23 @@ class _SignDetailScreenState extends State<SignDetailScreen> {
         builder: (BuildContext routeContext) {
           // otherSign is not null here, because of the check above.
           return CompareScreen(leftSign: widget.sign, rightSign: otherSign);
+        },
+      ),
+    );
+  }
+
+  /// Opens the camera practice page for a letter. Words have no practice
+  /// page yet, because the sign model only knows the 26 letters.
+  void _tryThisSign() {
+    if (widget.sign.category != 'alphabet') {
+      _showMessage('Practice is available for letters only');
+      return;
+    }
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (BuildContext routeContext) {
+          return CameraPracticeScreen(letter: widget.sign.label);
         },
       ),
     );
@@ -327,7 +345,7 @@ class _SignDetailScreenState extends State<SignDetailScreen> {
             Expanded(
               child: OutlinedActionButton(
                 label: 'Try this sign',
-                onPressed: () => _showMessage('Practice mode is coming soon'),
+                onPressed: _tryThisSign,
               ),
             ),
           ],
