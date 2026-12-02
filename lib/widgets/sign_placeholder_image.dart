@@ -67,42 +67,48 @@ class SignPlaceholderImage extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       padding: _boxPadding(),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.back_hand_outlined,
-            size: _iconSize(),
-            color: AppColors.primary.withValues(alpha: 0.35),
-          ),
-          const SizedBox(height: 4),
-          // FittedBox shrinks a long label such as "Good morning" until it
-          // fits the box, instead of cutting it off with three dots.
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              _boxText(),
-              maxLines: 1,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.primaryDark,
-                fontSize: _labelSize(),
-                fontWeight: FontWeight.bold,
-              ),
+      // The outer FittedBox shrinks the icon and the label together when
+      // the phone is set to a very large text size. Without it the label
+      // would grow taller than the picture area and be cut off.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.back_hand_outlined,
+              size: _iconSize(),
+              color: AppColors.primary.withValues(alpha: 0.35),
             ),
-          ),
-          // The caption is hidden in the small grid cards, where a third
-          // line of text would not fit.
-          if (!isCompact)
-            const Padding(
-              padding: EdgeInsets.only(top: 6),
+            const SizedBox(height: 4),
+            // FittedBox shrinks a long label such as "Good morning" until it
+            // fits the box, instead of cutting it off with three dots.
+            FittedBox(
+              fit: BoxFit.scaleDown,
               child: Text(
-                'Image coming soon',
-                style: TextStyle(color: AppColors.textMuted, fontSize: 12),
+                _boxText(),
+                maxLines: 1,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppColors.primaryDark,
+                  fontSize: _labelSize(),
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-        ],
+            // The caption is hidden in the small grid cards, where a third
+            // line of text would not fit.
+            if (!isCompact)
+              const Padding(
+                padding: EdgeInsets.only(top: 6),
+                child: Text(
+                  'Image coming soon',
+                  style: TextStyle(color: AppColors.textMuted, fontSize: 12),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

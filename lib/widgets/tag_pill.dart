@@ -21,12 +21,20 @@ class TagPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      child: Text(
-        text,
-        style: const TextStyle(
-          color: AppColors.primaryDark,
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
+      // A pill usually shares a row with a title or a caption, so its
+      // text stays on one line and may only grow to 1.2 times the normal
+      // size even when the phone asks for much larger text.
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.2,
+        child: Text(
+          text,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: AppColors.primaryDark,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
     );

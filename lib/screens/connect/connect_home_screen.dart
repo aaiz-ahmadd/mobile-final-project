@@ -210,6 +210,8 @@ class _ConnectHomeScreenState extends State<ConnectHomeScreen>
           const Expanded(
             child: Text(
               'These four contacts are examples for our demo.',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(color: AppColors.textMuted, fontSize: 12),
             ),
           ),
@@ -259,19 +261,25 @@ class _ConnectHomeScreenState extends State<ConnectHomeScreen>
     );
   }
 
-  /// Builds the time and the hearing status at the end of a chat row.
+  /// Builds the time and the hearing status at the end of a chat row. The
+  /// FittedBox shrinks both of them together when the phone is set to a
+  /// very large text size, because a list tile gives its trailing widget
+  /// only as much height as the row itself.
   Widget _buildChatRowTrailing(Contact contact) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Text(
-          ChatStore.instance.lastMessageTime(contact.id),
-          style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
-        ),
-        const SizedBox(height: 4),
-        TagPill(text: contact.hearingStatus),
-      ],
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Text(
+            ChatStore.instance.lastMessageTime(contact.id),
+            style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
+          ),
+          const SizedBox(height: 4),
+          TagPill(text: contact.hearingStatus),
+        ],
+      ),
     );
   }
 

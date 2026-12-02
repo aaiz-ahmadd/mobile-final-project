@@ -27,7 +27,8 @@ Tick a box only when what you see matches the **Expect** column.
 | 0.4 | Tap **Quick help** on each tab | A dialog with 4–5 tips for that page, Close works |
 | 0.5 | Tap **Profile** on each tab | The Profile page opens and the back arrow returns to the same tab |
 | 0.6 | Rotate the phone to landscape on each tab | The page stays usable: it scrolls, nothing is cut off, no yellow-and-black overflow stripes |
-| 0.7 | Set the phone text size to the largest setting (Settings → Display → Font size) and reopen the app | Headers, buttons and cards grow but nothing overlaps; the two header pill buttons stay on one row |
+| 0.7 | Set the phone text size to the largest setting (Settings → Display → Font size) and reopen the app | Headers, buttons and cards grow but nothing overlaps; the two header pill buttons stay on one row. `layout_test.dart` already checks this at 1.5x and 2x, so look for anything that merely *looks* wrong |
+| 0.9 | While the text size is still at the largest setting, open the Connect tab and the Dictionary | The chat list and the sign grid still fill the rest of the screen; the sign cards shrink their letter instead of cutting it off |
 | 0.8 | Scroll every page to the bottom | The last button is reachable and not hidden behind the bottom bar |
 
 ---

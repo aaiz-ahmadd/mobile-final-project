@@ -367,16 +367,23 @@ class _LiveTranslatorScreenState extends State<LiveTranslatorScreen> {
   Widget _buildSituationRow() {
     return Row(
       children: [
-        const Text(
-          'Situation',
-          style: TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
+        // The label shrinks and the menu keeps two thirds of the row, so a
+        // large system text size cannot squeeze the menu away.
+        const Flexible(
+          child: Text(
+            'Situation',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
         const SizedBox(width: 10),
         Expanded(
+          flex: 2,
           child: Container(
             height: 48,
             padding: const EdgeInsets.symmetric(horizontal: 12),

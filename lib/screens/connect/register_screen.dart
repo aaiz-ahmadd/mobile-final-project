@@ -114,16 +114,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget _buildHearingStatusRow() {
     return Row(
       children: [
-        const Text(
-          'Hearing status',
-          style: TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
+        // The label shrinks and the menu keeps two thirds of the row, so a
+        // large system text size cannot squeeze the menu away.
+        const Flexible(
+          child: Text(
+            'Hearing status',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
         const SizedBox(width: 10),
         Expanded(
+          flex: 2,
           child: Container(
             height: 48,
             padding: const EdgeInsets.symmetric(horizontal: 12),

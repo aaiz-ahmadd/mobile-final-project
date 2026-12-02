@@ -221,6 +221,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
       children: [
         const Text(
           'Hands',
+          maxLines: 1,
           style: TextStyle(
             color: AppColors.textPrimary,
             fontSize: 14,
@@ -228,7 +229,10 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
           ),
         ),
         const SizedBox(width: 10),
+        // The menu keeps three fifths of the free width and the count two
+        // fifths, so a large system text size cannot squeeze the menu.
         Expanded(
+          flex: 3,
           child: Container(
             height: 48,
             padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -247,9 +251,15 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
           ),
         ),
         const SizedBox(width: 10),
-        Text(
-          _resultCountText(resultCount),
-          style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
+        Expanded(
+          flex: 2,
+          child: Text(
+            _resultCountText(resultCount),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.end,
+            style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
+          ),
         ),
       ],
     );

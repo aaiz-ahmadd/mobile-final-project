@@ -385,6 +385,8 @@ class _ChatScreenState extends State<ChatScreen> {
           const Expanded(
             child: Text(
               'Messages stay on this phone. No server yet.',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(color: AppColors.textMuted, fontSize: 12),
             ),
           ),

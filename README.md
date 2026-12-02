@@ -99,7 +99,7 @@ labelled on screen. Nothing pretends to be real.
 flutter test
 ```
 
-144 tests, all passing. The test folder covers:
+162 tests, all passing. The test folder covers:
 
 | File | What it checks |
 |---|---|
@@ -115,6 +115,7 @@ flutter test
 | `profile_screen_test.dart` | the form validators, the live badge preview, Save, Reset and the team credits |
 | `app_smoke_test.dart` | starts the real app, walks all six tabs and opens and closes every pushed screen |
 | `disposal_test.dart` | every screen with a `Timer` cancels it when it closes |
+| `layout_test.dart` | draws every screen on a small, a normal and a large phone, at the two largest system text sizes and with the keyboard open, and fails on any layout error |
 
 `MANUAL_TEST_CHECKLIST.md` lists the things a test on a real phone has to check
 by hand, such as the flashing alert screen, the vibration and the keyboard.
