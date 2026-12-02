@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:final_project/data/tab_navigator.dart';
+import 'package:final_project/screens/alerts/sound_alerts_screen.dart';
 import 'package:final_project/screens/dictionary/dictionary_screen.dart';
 import 'package:final_project/screens/learn/learn_screen.dart';
 import 'package:final_project/screens/sos/sos_screen.dart';
@@ -88,12 +89,7 @@ class _HomeShellState extends State<HomeShell> {
     if (_selectedIndex == 4) {
       return const SosScreen();
     }
-    return _buildPlaceholderPage(
-      'Sound Alerts',
-      'alerts',
-      Icons.hearing,
-      'Sound alerts for alarms, sirens and doorbells.',
-    );
+    return const SoundAlertsScreen();
   }
 
   /// Builds the six destinations of the bottom navigation bar.

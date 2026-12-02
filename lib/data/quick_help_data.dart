@@ -11,6 +11,13 @@ const Map<String, List<String>> quickHelpTips = {
     'Tap a sign card to open its frames, notes and steps.',
     'Tap the heart on a sign to keep it under Favorites.',
   ],
+  'alerts': [
+    'Start listening is ready for the microphone, which comes later.',
+    'Switch off the sounds you do not want to be warned about.',
+    'Vibration strength and Flash speed change how an alert feels.',
+    'Test alert shows the flashing screen for the sound you pick.',
+    'Recent sounds keeps the last 50 alerts. Clear log empties the list.',
+  ],
   'translate': [
     'Press Start, then tap letters on the demo strip to spell a word.',
     'Accept letter adds the letter. Alternative offers a look-alike letter.',
