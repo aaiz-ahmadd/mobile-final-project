@@ -9,6 +9,7 @@ import 'package:final_project/data/tab_navigator.dart';
 import 'package:final_project/screens/dictionary/dictionary_screen.dart';
 import 'package:final_project/screens/learn/learn_screen.dart';
 import 'package:final_project/screens/sos/sos_screen.dart';
+import 'package:final_project/screens/translate/live_translator_screen.dart';
 import 'package:final_project/theme/app_colors.dart';
 import 'package:final_project/widgets/asl_header.dart';
 import 'package:final_project/widgets/coming_soon_view.dart';
@@ -76,12 +77,7 @@ class _HomeShellState extends State<HomeShell> {
       );
     }
     if (_selectedIndex == 1) {
-      return _buildPlaceholderPage(
-        'Live Translator',
-        'translate',
-        Icons.sign_language,
-        'Live camera sign-to-text translation.',
-      );
+      return const LiveTranslatorScreen();
     }
     if (_selectedIndex == 2) {
       return const LearnScreen();

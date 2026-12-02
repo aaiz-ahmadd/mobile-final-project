@@ -11,6 +11,13 @@ const Map<String, List<String>> quickHelpTips = {
     'Tap a sign card to open its frames, notes and steps.',
     'Tap the heart on a sign to keep it under Favorites.',
   ],
+  'translate': [
+    'Press Start, then tap letters on the demo strip to spell a word.',
+    'Accept letter adds the letter. Alternative offers a look-alike letter.',
+    'Space and Del on the strip add a space or delete the last letter.',
+    'Tap a word suggestion to finish the word you are spelling.',
+    'Show large turns your message into a full screen page to show someone.',
+  ],
   'learn': [
     'Lessons walk you through the alphabet, greetings and everyday words.',
     'Swipe a lesson left or right, or use the Previous and Next buttons.',
